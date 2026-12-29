@@ -1,0 +1,47 @@
+12/18-03:41:05.023844  [**] [1:1000001:1] IDS ICMP ping detected [**] [Classification: Misc activity] [Priority: 3] {ICMP} 127.0.0.1 -> 127.0.0.1
+12/18-03:41:08.723166  [**] [1:1000003:1] IDS ICMP flood [**] [Classification: Attempted Denial of Service] [Priority: 2] {ICMP} 127.0.0.1 -> 127.0.0.1
+12/18-03:41:11.117023  [**] [1:1000002:1] IDS ICMP oversized packet (tunnel / ping-of-death) [**] [Classification: Attempted Denial of Service] [Priority: 2] {ICMP} 127.0.0.1 -> 127.0.0.1
+12/18-03:41:11.117030  [**] [1:1000002:1] IDS ICMP oversized packet (tunnel / ping-of-death) [**] [Classification: Attempted Denial of Service] [Priority: 2] {ICMP} 127.0.0.1 -> 127.0.0.1
+12/18-03:41:12.147109  [**] [1:1000002:1] IDS ICMP oversized packet (tunnel / ping-of-death) [**] [Classification: Attempted Denial of Service] [Priority: 2] {ICMP} 127.0.0.1 -> 127.0.0.1
+12/18-03:41:12.147120  [**] [1:1000002:1] IDS ICMP oversized packet (tunnel / ping-of-death) [**] [Classification: Attempted Denial of Service] [Priority: 2] {ICMP} 127.0.0.1 -> 127.0.0.1
+12/18-03:41:12.183757  [**] [1:1000021:1] IDS Telnet connection attempt [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:34384 -> 127.0.0.1:23
+12/18-03:41:12.183980  [**] [1:1000010:1] IDS TCP SYN port scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 127.0.0.1:34384 -> 127.0.0.1:56
+12/18-03:41:12.227262  [**] [1:1000011:1] IDS TCP NULL scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 127.0.0.1:51567 -> 127.0.0.1:21
+12/18-03:41:12.267271  [**] [1:1000012:1] IDS TCP FIN scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 127.0.0.1:39932 -> 127.0.0.1:21
+12/18-03:41:12.311274  [**] [1:1000013:1] IDS TCP XMAS scan [**] [Classification: Attempted Information Leak] [Priority: 2] {TCP} 127.0.0.1:62642 -> 127.0.0.1:21
+12/18-03:41:12.335504  [**] [1:1000020:1] IDS SSH brute-force attempt [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:43608 -> 127.0.0.1:22
+12/18-03:41:12.353548  [**] [1:1000021:1] IDS Telnet connection attempt [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:49134 -> 127.0.0.1:23
+12/18-03:41:12.359921  [**] [1:1000022:1] IDS RDP connection attempt [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:49232 -> 127.0.0.1:3389
+12/18-03:41:12.374696  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52338 -> 127.0.0.1:8000
+12/18-03:41:12.381200  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52346 -> 127.0.0.1:8000
+12/18-03:41:12.386010  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52352 -> 127.0.0.1:8000
+12/18-03:41:12.390665  [**] [1:1000034:1] IDS WEB sensitive file access (/etc/passwd) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52360 -> 127.0.0.1:8000
+12/18-03:41:12.390665  [**] [1:1000033:1] IDS WEB directory traversal [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52360 -> 127.0.0.1:8000
+12/18-03:41:12.397798  [**] [1:1000035:1] IDS WEB Shellshock attempt [**] [Classification: Attempted Administrator Privilege Gain] [Priority: 1] {TCP} 127.0.0.1:52372 -> 127.0.0.1:8000
+12/18-03:41:12.402846  [**] [1:1000040:1] IDS TOOL Nikto web scanner [**] [Classification: access to a potentially vulnerable web application] [Priority: 2] {TCP} 127.0.0.1:52380 -> 127.0.0.1:8000
+12/18-03:41:12.407970  [**] [1:1000041:1] IDS TOOL sqlmap scanner [**] [Classification: access to a potentially vulnerable web application] [Priority: 2] {TCP} 127.0.0.1:52396 -> 127.0.0.1:8000
+12/18-03:41:12.412765  [**] [1:1000042:1] IDS TOOL Nmap scripting engine [**] [Classification: access to a potentially vulnerable web application] [Priority: 2] {TCP} 127.0.0.1:52400 -> 127.0.0.1:8000
+12/18-03:41:12.418294  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52414 -> 127.0.0.1:8000
+12/18-03:41:12.423066  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52428 -> 127.0.0.1:8000
+12/18-03:41:12.427826  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52436 -> 127.0.0.1:8000
+12/18-03:41:12.432498  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52442 -> 127.0.0.1:8000
+12/18-03:41:12.437051  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52458 -> 127.0.0.1:8000
+12/18-03:41:12.441690  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52468 -> 127.0.0.1:8000
+12/18-03:41:12.446309  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52472 -> 127.0.0.1:8000
+12/18-03:41:12.450914  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52482 -> 127.0.0.1:8000
+12/18-03:41:12.455530  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52492 -> 127.0.0.1:8000
+12/18-03:41:12.461262  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52494 -> 127.0.0.1:8000
+12/18-03:41:12.465045  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52504 -> 127.0.0.1:8000
+12/18-03:41:12.468790  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52514 -> 127.0.0.1:8000
+12/18-03:41:12.472372  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52528 -> 127.0.0.1:8000
+12/18-03:41:12.475909  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52542 -> 127.0.0.1:8000
+12/18-03:41:12.479457  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52552 -> 127.0.0.1:8000
+12/18-03:41:12.482999  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52564 -> 127.0.0.1:8000
+12/18-03:41:12.486477  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52574 -> 127.0.0.1:8000
+12/18-03:41:12.490077  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52588 -> 127.0.0.1:8000
+12/18-03:41:12.493586  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52594 -> 127.0.0.1:8000
+12/18-03:41:12.497139  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52602 -> 127.0.0.1:8000
+12/18-03:41:12.500771  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52608 -> 127.0.0.1:8000
+12/18-03:41:12.504294  [**] [1:1000030:1] IDS WEB SQL injection - UNION SELECT [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52614 -> 127.0.0.1:8000
+12/18-03:41:12.507824  [**] [1:1000031:1] IDS WEB SQL injection - tautology (OR 1=1) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52626 -> 127.0.0.1:8000
+12/18-03:41:12.511308  [**] [1:1000032:1] IDS WEB cross-site scripting (script tag) [**] [Classification: Web Application Attack] [Priority: 1] {TCP} 127.0.0.1:52634 -> 127.0.0.1:8000

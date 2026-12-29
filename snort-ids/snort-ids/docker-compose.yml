@@ -1,0 +1,51 @@
+# Lab:  attacker -> victim (nginx)
+#       Snort IDS and the dashboard/IPS share the victim's network namespace, so they see exactly
+#       what the victim sees, and an iptables DROP rule really cuts the attacker off.
+services:
+  victim:
+    image: nginx:alpine
+    hostname: victim
+    ports:
+      - "5000:5000"      # dashboard (runs inside the victim's network namespace)
+      - "8080:80"        # the victim web page
+
+  ids:
+    build:
+      context: .
+      dockerfile: ids/Dockerfile
+    network_mode: "service:victim"
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - snortlogs:/var/log/snort
+      - ./rules/local.rules:/etc/snort/rules/local.rules:ro    # edit, then: docker compose restart ids
+    depends_on: [victim]
+
+  dashboard:
+    build: ./dashboard
+    network_mode: "service:victim"
+    cap_add: [NET_ADMIN]                                       # needed for iptables
+    environment:
+      AUTOBLOCK: ${AUTOBLOCK:-on}                              # on | dry | off
+      BLOCK_SCORE: ${BLOCK_SCORE:-80}
+      WHITELIST: ${WHITELIST:-}
+      NOTIFY_MAX_PRIORITY: ${NOTIFY_MAX_PRIORITY:-1}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_TO: ${MAIL_TO:-}
+    volumes:
+      - snortlogs:/var/log/snort:ro
+      - appdata:/data
+    depends_on: [ids]
+
+  attacker:
+    build: ./attacker
+    depends_on: [victim]
+
+volumes:
+  snortlogs:
+  appdata:

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snort IDS Console</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--paper:#E9EDEF;--panel:#FAFBFB;--ink:#10202C;--slate:#5B6B77;--rule:#CBD3D8;--high:#C62828;--med:#B7791F;--low:#0E7C7B;
+    --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+  *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--sans)}
+  header{display:flex;align-items:center;gap:14px;padding:16px 28px;border-bottom:1px solid var(--rule);background:var(--panel);flex-wrap:wrap}
+  h1{font-size:18px;font-weight:600;margin:0} .sub{color:var(--slate);font-size:13px}
+  .chips{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .chip{font-size:12.5px;border:1px solid var(--rule);border-radius:99px;padding:3px 10px;background:#fff;color:var(--slate)}
+  .chip.on{border-color:var(--low);color:var(--low)} .chip.warn{border-color:var(--med);color:var(--med)} .chip.bad{border-color:var(--high);color:var(--high)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--low);display:inline-block;margin-right:6px;animation:pulse 1.6s ease-out infinite}
+  .dot.off{background:var(--high);animation:none}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(14,124,123,.55)}100%{box-shadow:0 0 0 10px rgba(14,124,123,0)}}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
+  main{padding:22px 28px;display:grid;gap:20px;grid-template-columns:minmax(0,1fr) 350px}
+  @media (max-width:1000px){main{grid-template-columns:1fr}}
+  .panel{background:var(--panel);border:1px solid var(--rule);border-radius:6px;min-width:0}
+  .panel h2{font-size:14px;font-weight:600;margin:0;padding:13px 18px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+  .panel h2 small{font-weight:400;color:var(--slate)}
+  .totals{display:flex} .totals div{flex:1;padding:14px 18px;border-right:1px solid var(--rule)} .totals div:last-child{border:0}
+  .totals b{display:block;font:500 26px var(--mono)} .totals span{color:var(--slate);font-size:13px}
+  .timeline{padding:16px 18px 12px} .bars{display:flex;align-items:flex-end;gap:3px;height:90px}
+  .bars i{flex:1;background:var(--ink);min-height:2px;border-radius:2px 2px 0 0}
+  .bars-lbl{display:flex;justify-content:space-between;color:var(--slate);font:12px var(--mono);margin-top:6px}
+  .tools{display:flex;gap:10px;padding:12px 18px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+  input,select,button,a.btn{font:14px var(--sans);padding:7px 10px;border:1px solid var(--rule);border-radius:4px;background:#fff;color:var(--ink)}
+  button,a.btn{cursor:pointer;text-decoration:none} button:hover,a.btn:hover{background:var(--paper)}
+  button.small{padding:3px 8px;font-size:12.5px} :focus-visible{outline:2px solid var(--low);outline-offset:1px}
+  .scroll{overflow:auto;max-height:540px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:500;color:var(--slate);padding:9px 14px;border-bottom:1px solid var(--rule)}
+  td{padding:9px 14px;border-bottom:1px solid #E4E9EC;white-space:nowrap} td.mono{font-family:var(--mono);font-size:12.5px}
+  tr.alert{cursor:pointer} tr.alert:hover td{background:#F2F5F6}
+  td.sev{border-left:4px solid var(--low)} tr.high td.sev{border-left-color:var(--high)} tr.medium td.sev{border-left-color:var(--med)}
+  tr.detail td{white-space:normal;background:#F4F7F8;padding:14px 18px 16px 22px;line-height:1.55}
+  tr.detail dl{margin:0;display:grid;grid-template-columns:130px 1fr;gap:6px 14px;max-width:900px} tr.detail dt{color:var(--slate)} tr.detail dd{margin:0}
+  .tag{font:12px var(--mono);border:1px solid var(--rule);border-radius:3px;padding:1px 6px;background:#fff;color:var(--ink);text-decoration:none}
+  .blocked{color:var(--high);font-size:12px;margin-left:6px}
+  .empty{padding:30px 18px;color:var(--slate)}
+  ol{list-style:none;margin:0;padding:6px 0} li.row{display:flex;justify-content:space-between;gap:12px;padding:8px 18px;font-size:13px}
+  li.row span:last-child{font-family:var(--mono)} .meter{height:4px;background:var(--rule);margin:0 18px 4px;border-radius:2px}
+  .meter i{display:block;height:100%;background:var(--ink);border-radius:2px}
+  aside{display:grid;gap:20px;align-content:start} .wide{grid-column:1/-1}
+  .resp{padding:12px 18px;font-size:13px;color:var(--slate);border-bottom:1px solid var(--rule)}
+  .blk{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 18px;border-bottom:1px solid #E4E9EC;font-size:13px}
+  .blk .ip{font-family:var(--mono)} .blk small{display:block;color:var(--slate)}
+  .rules td{white-space:normal} .rules td.n{font-weight:500}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Snort IDS Console</h1><div class="sub">Network intrusion detection and response</div></div>
+  <div class="chips">
+    <span class="chip" id="c-live"><span class="dot" id="dot"></span><span id="status">Connecting…</span></span>
+    <span class="chip" id="c-mode"></span><span class="chip" id="c-notify"></span><span class="chip" id="c-rules"></span>
+  </div>
+</header>
+<main>
+  <section style="display:grid;gap:20px;align-content:start;min-width:0">
+    <div class="panel">
+      <div class="totals">
+        <div><b id="t-total">0</b><span>Total alerts</span></div>
+        <div><b id="t-high" style="color:var(--high)">0</b><span>High</span></div>
+        <div><b id="t-med" style="color:var(--med)">0</b><span>Medium</span></div>
+        <div><b id="t-low" style="color:var(--low)">0</b><span>Low</span></div>
+      </div>
+      <div class="timeline"><div class="bars" id="bars" aria-label="Alerts per minute"></div>
+        <div class="bars-lbl"><span id="b-from">&nbsp;</span><span>Alerts per minute</span><span id="b-to">&nbsp;</span></div></div>
+    </div>
+    <div class="panel">
+      <h2>Live alerts <small>Click a row to see what it means</small></h2>
+      <div class="tools">
+        <input id="q" placeholder="Filter by signature or IP" aria-label="Filter alerts">
+        <select id="sev" aria-label="Severity"><option value="">All severities</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Low</option></select>
+        <a class="btn" href="/api/export.csv">Download CSV</a><button id="clear">Clear view</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Severity</th><th>Time</th><th>Signature</th><th>Source</th><th>Destination</th><th>ATT&amp;CK</th></tr></thead>
+        <tbody id="rows"></tbody></table>
+        <div id="empty" class="empty" hidden>No alerts yet. Run <code>attacker/simulate.sh</code> to generate traffic.</div></div>
+    </div>
+  </section>
+  <aside>
+    <div class="panel"><h2>Automatic response <small id="resp-n"></small></h2>
+      <div class="resp" id="resp-info"></div><div id="blocks"></div>
+      <div style="padding:10px 18px"><button class="small" id="testnote">Send test notification</button> <span id="note-res" class="sub"></span></div></div>
+    <div class="panel"><h2>Top signatures</h2><ol id="sigs"></ol></div>
+    <div class="panel"><h2>Top source addresses</h2><ol id="srcs"></ol></div>
+    <div class="panel"><h2>Attacker tactics <small>MITRE ATT&amp;CK</small></h2><ol id="tac"></ol></div>
+  </aside>
+  <div class="panel wide">
+    <h2>Detection rules <small id="rules-n"></small></h2>
+    <div class="tools"><input id="rq" placeholder="Search rules" aria-label="Search rules"></div>
+    <div class="scroll"><table class="rules"><thead><tr><th>SID</th><th>Rule</th><th>ATT&amp;CK</th><th>What it detects</th><th>Why it matters</th></tr></thead><tbody id="rulerows"></tbody></table></div>
+  </div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const post=(u,b={})=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json());
+const open_=new Set(); let RULES=[];
+function list(el,pairs){const max=Math.max(1,...pairs.map(p=>p[1]));
+  el.innerHTML=pairs.length?pairs.map(([k,v])=>`<li class="row"><span>${esc(k)}</span><span>${v}</span></li><div class="meter"><i style="width:${v/max*100}%"></i></div>`).join(''):'<li class="row"><span style="color:var(--slate)">Nothing yet</span></li>';}
+function tag(x){return x.tid?`<a class="tag" target="_blank" rel="noopener" href="${esc(x.url)}">${esc(x.tid)}</a>`:''}
+function row(x){
+  const s=`<tr class="alert ${x.severity}" data-id="${x.id}"><td class="sev">${x.severity}</td><td class="mono">${esc(x.time)}</td><td>${esc(x.msg)}</td>
+   <td class="mono">${esc(x.src)}${x.sport?':'+x.sport:''}${x.blocked?'<span class="blocked">blocked</span>':''}</td><td class="mono">${esc(x.dst)}${x.dport?':'+x.dport:''}</td><td>${tag(x)} ${esc(x.tactic||'')}</td></tr>`;
+  if(!open_.has(x.id))return s;
+  return s+`<tr class="detail"><td colspan="6"><dl><dt>What happened</dt><dd>${esc(x.what||'No description for this signature.')}</dd>
+   <dt>Why it matters</dt><dd>${esc(x.why||'')}</dd><dt>Technique</dt><dd>${tag(x)} ${esc(x.technique||'')}</dd>
+   <dt>Suggested action</dt><dd>${esc(x.action||'')}</dd><dt>Response</dt><dd>${x.blocked?'This source is blocked.':`<button class="small" data-block="${esc(x.src)}">Block ${esc(x.src)}</button>`}</dd></dl></td></tr>`;}
+async function tick(){
+  try{
+    const p=new URLSearchParams({limit:150,q:$('q').value,severity:$('sev').value});
+    const [a,s,st,bl]=await Promise.all(['/api/alerts?'+p,'/api/stats','/api/status','/api/blocklist'].map(u=>fetch(u).then(r=>r.json())));
+    $('dot').className='dot';$('status').textContent='Monitoring · '+new Date().toLocaleTimeString();
+    $('t-total').textContent=s.total;$('t-high').textContent=s.severity.high;$('t-med').textContent=s.severity.medium;$('t-low').textContent=s.severity.low;
+    $('rows').innerHTML=a.alerts.map(row).join('');$('empty').hidden=a.alerts.length>0;
+    list($('sigs'),s.top_signatures);list($('srcs'),s.top_sources);list($('tac'),s.tactics);
+    const t=s.timeline,max=Math.max(1,...t.map(x=>x[1]));
+    $('bars').innerHTML=t.map(([m,c])=>`<i title="${esc(m)}: ${c}" style="height:${c/max*100}%"></i>`).join('');
+    $('b-from').textContent=t.length?t[0][0]:'\u00a0';$('b-to').textContent=t.length?t[t.length-1][0]:'\u00a0';
+    const m=st.mode;$('c-mode').textContent='Auto-block: '+({on:'on',dry:'dry run',off:'off'}[m]);$('c-mode').className='chip '+(m==='on'?'on':m==='dry'?'warn':'');
+    $('c-notify').textContent='Alerts to: '+(st.channels.length?st.channels.join(', '):'none');$('c-notify').className='chip '+(st.channels.length?'on':'');
+    $('c-rules').textContent=st.rules+' rules loaded';
+    $('resp-n').textContent=bl.length+' blocked';
+    $('resp-info').textContent=m==='off'?'Automatic response is disabled.':`A source is blocked when it reaches ${st.threshold} threat points in ${st.window} s (high = 5, medium = 2).`+(m==='dry'?' Dry run: decisions are recorded but the firewall is not changed.':'');
+    $('blocks').innerHTML=bl.length?bl.map(b=>`<div class="blk"><div><span class="ip">${esc(b.ip)}</span><small>${esc(b.status)} · ${esc(b.time)}</small><small>${esc(b.reason)}</small></div><button class="small" data-unblock="${esc(b.ip)}">Unblock</button></div>`).join(''):'<div class="empty">No blocked addresses.</div>';
+  }catch(e){$('dot').className='dot off';$('status').textContent='Cannot reach the server';}
+}
+function drawRules(){const q=$('rq').value.toLowerCase();
+  const rs=RULES.filter(r=>(r.name+r.tactic+r.technique+r.tid+r.sid).toLowerCase().includes(q));
+  $('rules-n').textContent=rs.length+' of '+RULES.length;
+  $('rulerows').innerHTML=rs.map(r=>`<tr><td class="mono">${r.sid}</td><td class="n">${esc(r.name)}</td><td>${tag(r)}<br>${esc(r.tactic)}</td><td>${esc(r.what)}</td><td>${esc(r.why)}</td></tr>`).join('');}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-block]'),u=e.target.closest('[data-unblock]'),r=e.target.closest('tr.alert');
+  if(b){await post('/api/block',{ip:b.dataset.block});return tick();}
+  if(u){await post('/api/unblock',{ip:u.dataset.unblock});return tick();}
+  if(r&&!e.target.closest('a')){const id=+r.dataset.id;open_.has(id)?open_.delete(id):open_.add(id);tick();}
+});
+$('clear').onclick=()=>post('/api/clear').then(tick);$('q').oninput=tick;$('sev').onchange=tick;$('rq').oninput=drawRules;
+$('testnote').onclick=async()=>{const r=await post('/api/notify/test');$('note-res').textContent=r.channels.length?(r.sent.length?'Sent via '+r.sent.join(', '):'Failed: '+(r.errors.slice(-1)[0]||'unknown error')):'No channel configured (see .env.example)';};
+fetch('/api/rules').then(r=>r.json()).then(r=>{RULES=r;drawRules();});
+tick();setInterval(tick,2000);
+</script>
+</body>
+</html>
